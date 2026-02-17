@@ -10,8 +10,22 @@ import Footer from './components/Footer.tsx';
 
 const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState('home');
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
+    // Initial theme check
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    
+    const initialTheme = savedTheme ? savedTheme === 'dark' : prefersDark;
+    setIsDark(initialTheme);
+    
+    if (initialTheme) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
     const handleScroll = () => {
       const sections = ['home', 'toolkit', 'experience', 'education'];
       const scrollPosition = window.scrollY + 100;
@@ -29,9 +43,21 @@ const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const toggleTheme = () => {
+    const newTheme = !isDark;
+    setIsDark(newTheme);
+    if (newTheme) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
+
   return (
-    <div className="min-h-screen selection:bg-cyan-500/30 selection:text-cyan-200">
-      <Header activeSection={activeSection} />
+    <div className="min-h-screen selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
+      <Header activeSection={activeSection} isDark={isDark} toggleTheme={toggleTheme} />
       
       <main>
         <section id="home" className="pt-20">
@@ -42,7 +68,7 @@ const App: React.FC = () => {
           <Toolkit />
         </section>
 
-        <section id="experience" className="py-24 px-6 md:px-12 lg:px-24 bg-white/5">
+        <section id="experience" className="py-24 px-6 md:px-12 lg:px-24 bg-black/5 dark:bg-white/5 transition-colors">
           <Proof />
         </section>
 

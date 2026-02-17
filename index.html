@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,34 +8,52 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#d4af37',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --text-primary: #0f172a;
+            --glass-rgb: 0, 0, 0;
+            --mesh-opacity: 0.1;
+        }
+        .dark {
+            --bg-primary: #0a0a0a;
+            --text-primary: #ffffff;
+            --glass-rgb: 255, 255, 255;
+            --mesh-opacity: 0.05;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
             scroll-behavior: smooth;
             margin: 0;
             padding: 0;
+            transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .glass {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(var(--glass-rgb), 0.03);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(var(--glass-rgb), 0.1);
+            transition: background 0.4s, border-color 0.4s;
         }
         .text-gradient-cyan {
             background: linear-gradient(90deg, #00f2ff, #0099ff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-        }
-        .border-gold {
-            border-color: #d4af37;
-        }
-        .text-gold {
-            color: #d4af37;
-        }
-        .bg-gold {
-            background-color: #d4af37;
         }
         .animate-fade-in {
             animation: fadeIn 1s ease-out forwards;
@@ -51,13 +69,13 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+            background: radial-gradient(circle at 50% 50%, var(--bg-primary) 0%, var(--bg-primary) 100%);
         }
         .mesh-gradient {
             position: absolute;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 242, 255, var(--mesh-opacity)) 0%, transparent 70%);
             border-radius: 50%;
             filter: blur(80px);
             animation: move 20s infinite alternate;
@@ -84,6 +102,7 @@
     <script type="module" src="index.tsx"></script>
     <div class="particle-bg">
         <div class="mesh-gradient"></div>
+        <div class="mesh-gradient" style="top: 60%; left: 70%; animation-delay: -5s; background: radial-gradient(circle, rgba(212, 175, 55, var(--mesh-opacity)) 0%, transparent 70%);"></div>
     </div>
 </body>
 </html>
